@@ -1,0 +1,71 @@
+﻿
+@{
+    ViewBag.Title = "Task";
+    Layout = "~/Views/Shared/studentLayout.cshtml";
+}
+
+
+
+<div class="container">
+    <div class="fs-3 text-center my-2">Daily<b class="txt-color2">Task</b> </div>
+    <div class="row">
+        <div class="col-sm-1"></div>
+        @if (ViewBag.task.Rows.Count > 0)
+        {
+            foreach (var row in ViewBag.task.Rows)
+            {
+                <div class="col-sm-10">
+                    <div class="card border-secondary mb-3">
+                        <div class="card-header bg-transparent border-secondary">
+                        <b class="fs-5">Task NO.:@row[0]</b><b class="float-end">Date:@row[8]<br />Last Submission Date:@row[7]</b></div>
+                        <div class="card-body ">
+                            <h5 class="card-title"><b>Title :</b>@row[3]</h5>
+                            <p class="card-text"><b>Description:</b>@row[4].</p>
+                            <h6><b>Uploaded By:</b>@row[6]</h6>
+                        </div>
+                        <div class="card-footer bg-transparent border-dark">
+                        <a class="btn bg-danger" href="~/Content/assignmentfile/@row[5]"  target="_blank" download>Download<i class="fa-solid fa-download"></i></a>
+                        @if (row.IsNull("userid"))
+                        {
+                            <form action=" /student/submittedtask" method="post" enctype="multipart/form-data" class="float-end">
+                                <input type="hidden" name="taskno" value="@row[0]" />
+                                <input required type="hidden" name="email" value="@Session["email"]" />
+                                <input required type="file" name="taskfile" class="float-end" />
+
+
+
+                                <button type="submit" class="btn bg-danger float-end ">Submit Task <i class="fa-solid fa-upload"></i></button>
+                            </form>
+
+                      
+                        }
+                     else
+
+                    {
+                            <a class="btn btn-success  float-end "href="~/Content/answer/@row["answerfile"]" download><b>Download your Answer File</b></a>
+                       
+                    }
+                    </div>
+                </div>
+9                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <strong>NO TASK FOUND!</strong> Admin has not aploaded any Task for your batch in this category till date.
+                please wait...
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                </button>
+
+
+            </div>
+        }
+
+        <div class="col-sm-1"></div>
+
+       
+
+
+    </div>
+</div>

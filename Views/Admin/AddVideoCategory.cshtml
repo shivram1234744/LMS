@@ -1,0 +1,108 @@
+﻿
+@{
+    ViewBag.Title = "AddVideoCategory";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+
+
+
+<head>
+    <link href="~/Content/css/all.css" rel="stylesheet" />
+    <link href="~/Content/css/bootstrap.css" rel="stylesheet" />
+    <title>Manage Video Category</title>
+    <style>
+        .heading {
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,1);
+        }
+
+        .form-container {
+            padding: 20px;
+            background-color: #f8f0fa;
+            border-radius: 8px;
+        }
+
+        .table-container {
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="row fs-3 pt-1 m-3">
+            <center>Manage<b class="txt-color1">Video Category</b></center>
+        </div>
+        @*<div class="heading " ><h2>Add and Manage Batches</h2></div>
+        *@
+    </div>
+    <div class="row ">
+        <div class="col-md-4">
+            <div class="form-container">
+                <h4 class="mb-4">Add Category</h4>
+                <form method="post" action="/admin/category"enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for=" CategoryName" class="form-label">Category Name</label>
+                        <input type="text" class="form-control" name="txt_Category" id="CategoryName" placeholder="Enter Category Name" />
+                    </div>
+                    <div class="mb-3">
+                        <label for=" Thumnail" class="form-label">Thumbnail </label>
+                        <input type="file" class="form-control" name="file_Thumbnail" id="CategoryName" placeholder="Enter Thumbnail Name" />
+                    </div>
+                  
+                    <div class="d-grid">
+                        <button type="submit" name="btn_class" class="btn btn-danger">Add Category</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="col-md-8">
+            <div class="table-container">
+                <h4 class="mb-4">Manage Video Category</h4>
+                <table class="table table-bordered table-hover" id="myTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Sr</th>
+                            <th>Category</th>
+                            <th>Category Picture</th>
+                            <th>Date</th>
+                           
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                      @if(ViewBag.data.Rows.
+                          Count>0)
+                          {
+                          foreach(var row in ViewBag.data.Rows)
+                {
+                              <tr>
+                                  <td>@row[0]</td>
+                                  <td>@row[1]</td>
+                                  <td><img src="~/Content/categorypic/@row[2]" height="50" width="50"</td>
+                                  <td>@row[3]</td>
+                                
+                              </tr>
+
+                }
+                      }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>

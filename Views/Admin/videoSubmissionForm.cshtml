@@ -1,0 +1,182 @@
+﻿
+@{
+    ViewBag.Title = "videoSubmissionForm";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<html>
+<head>
+
+    <title>Video Submission Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+          
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .txt_title, .txt_link, .txt_desc, .ddl_category, .file_thumbnail {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .btn_class {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+            .btn_class:hover {
+                background-color: #45a049;
+            }
+            .b{
+                height:1000px;
+            }
+    </style>
+</head>
+<body >
+    <div class="container-fluid  b">
+        <div class="row b">
+            <div class="col-sm-4">
+                <div class="form-container ">
+                    <form method="post" action="/admin/savevideo" enctype="multipart/form-data">
+                        <label for="video_title">Video Title:</label>
+                        <input type="text" id="video_title" name="txt_title" class="txt_title" placeholder="Enter Video Title" required>
+
+                        <label for="batch">Batch:</label>
+                        <select id="video_category" name="ddl_batch" class="ddl_category" required>
+                            <option value="">Select Batchc</option>
+                            @if (ViewBag.table1.Rows.Count > 0)
+                            {
+                                foreach (var row in ViewBag.table1.Rows)
+                                {
+                                    <option value="@row[0]">@row[1]</option>
+                                }
+                            }
+
+                        </select>
+
+                        <label for="video_category">Video Category:</label>
+                        <select id="video_category" name="ddl_category" class="ddl_category" required>
+                            <option value="">Select Category</option>
+
+                            @if (ViewBag.table2.Rows.Count > 0)
+                            {
+                                foreach (var row in ViewBag.table2.Rows)
+                                {
+                                    <option value="@row[0]">@row[1]</option>
+                                }
+                            }
+                        </select>
+
+                        <label for="video_description">Video Description:</label>
+                        <textarea id="video_description" name="txt_desc" class="txt_desc" rows="4" placeholder="Enter Video Description" required></textarea>
+
+                        <label for="video_link">Video Link:</label>
+                        <input type="text" id="video_link" name="txt_link" class="txt_link" placeholder="Enter Video Link" required>
+
+                        <label for="video_thumbnail">Video Thumbnail:</label>
+                        <input type="file" id="video_thumbnail" name="file_thumbnail" class="file_thumbnail" accept="image/*" required>
+
+                        <button type="submit" class="btn_class">Submit</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="table-container">
+                    <h2 class="mb-4  text-center ">Manage <b class="text-danger" >Video</b></h2>
+                    <table class="table table-bordered table-hover" id="myTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Sr</th>
+                                <th>Title Name</th>
+                                <th>Batch</th>
+                                <th>Category</th>
+                                <th>Discription</th>
+                                <th>link</th>
+                                <th>Thumbnail</th>
+                                <th>Date</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.table3.Rows.Count > 0)
+                            {
+
+                                foreach (var row in ViewBag.table3.Rows)
+                                {
+                                    <tr>
+                                        <td>@row[0]</td>
+                                        <td>@row[1]</td>
+                                        <td>@row[2]</td>
+                                        <td>@row[3]</td>
+                                        <td>@row[4]</td>
+                                        <td>@row[5]"</td>
+                                        <td>@row[6]</td>
+                                        <td>@row[7]</td>
+
+
+                                    </tr>
+                                }
+                            }
+
+
+                        </tbody>
+                    </table>
+                    @*<table class="table table-bordered table-hover" id="myTable">
+                                <thead class="table-dark">
+                                    <tr>
+
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (ViewBag.table2.Rows.
+        Count > 0)
+                                    {
+                                        foreach (var row in ViewBag.table2.Rows)
+                                        {
+                                            <tr>
+
+                                            </tr>
+
+                                        }
+                                    }
+                                </tbody>
+
+                            </table>*@
+                </div>
+
+                    </div>
+    </div>
+    </div>
+
+</body>
+</html>
+

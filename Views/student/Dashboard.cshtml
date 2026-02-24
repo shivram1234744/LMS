@@ -1,0 +1,114 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/studentLayout.cshtml";
+}
+<style>
+    .cardzoom{
+        transition:all ease 2s;
+    }
+    a{
+        text-decoration:none;
+    }
+    .cardzoom:hover{
+        transform:scale(1.1);
+        transition:all ease 2s;
+    }
+</style>
+<div class="container">
+    <div class="row mt-3">
+        <div class="text-center  fs-3 mb-4">Dashboard</div>
+        <div class="col-sm-4">
+            <div class="card border-0 shadow-lg p-2 rounded-2" style="width: 18rem;">
+                <img src="~/Content/categorypic/abc.jpg" class="rounded-circl img-fluid mx-auto" style="max-height:150px; width:200px" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Shivram adav</h5>
+                    <h5 class="card-title">ay6945565@gmail.com</h5>
+                    <h5 class="card-title">9935352868</h5>
+                    <h5 class="card-title">Course and Branch</h5>
+                    <h5 class="card-title">Batch</h5>
+                    <div class="d-grid">
+                        <a href="#" class="btn btn-danger">Update Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-8">
+            <div class="row mb-3">
+                <div class="col-sm-3">
+                    <a href="~/student/VideoLecture/">
+                        <div class="card cardzoom mx-auto p-3 text-center border-0 shadow-lg">
+                            <i class="fa-solid fa-video fs-3 p-2"></i>                
+                            <h4>Video Lectures</h4>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-1"></div>
+
+                <div class="col-sm-3">
+                    <a href="~/student/notes/">
+                        <div class="card cardzoom mx-auto p-3 text-center border-0 shadow-lg">
+                        <i class="fa-solid fa-book fs-3 p-2"></i>
+                            <h4>Notes</h4>
+                        </div>
+                    </a>
+
+                </div>
+
+                <div class="col-sm-1"></div>
+                
+                <div class="col-sm-3">
+                    <a href="~/student/Courses/">
+                        <div class="card cardzoom mx-auto p-3 text-center border-0 shadow-lg">
+                       <i class="fa-solid fa-code fs-3 p-2"></i>
+                            <h4>Courses</h4>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-sm-3">
+                    <a href="~/student/Task/">
+                        <div class="card cardzoom mx-auto p-3 text-center border-0 shadow-lg">
+                            <i class="fa-solid fa-list fs-3 p-2 "></i>
+                            <h4>Task</h4>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-sm-1"></div>
+
+                <div class="col-sm-3">
+                    <a href="~/student/Softwarelit/">
+                        <div class="card cardzoom mx-auto p-3 text-center border-0 shadow-lg">
+                            <i class="fa-solid fa-link fs-3 "></i>
+                            <h4>Software kit</h4>
+                        </div>
+                    </a>
+
+                </div>
+
+                <div class="col-sm-1"></div>
+             
+                <div class="col-sm-3">
+                    <a href="~/student/password/">
+                        <div class="card cardzoom mx-auto p-3 text-center border-0 shadow-lg">
+                            <i class="fa-solid fa-unlock-keyhole fs-3 p-2"></i>
+                            <h4>Change password</h4>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+
+
+        </div>
+        
+
+    </div>
+
+</div>
+

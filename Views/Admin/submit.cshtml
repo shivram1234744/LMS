@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewBag.Title = "submit";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+
+<html>
+<head>
+
+    <title>File Upload Form</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #e2e2e2, #ffffff);
+           
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            transition: transform 0.3s;
+        }
+
+            .form-container:hover {
+                transform: translateY(-5px);
+            }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+            input[type="file"]:focus,
+            textarea:focus {
+                border-color: #4CAF50;
+                outline: none;
+            }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn_class {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+            .btn_class:hover {
+                background-color: #45a049;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <form>
+            <label for="file_upload">Choose File:</label>
+            <input type="file" id="file_upload" class="add_file" accept="/" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" class="txt_title" rows="4" placeholder="Enter your message" required></textarea>
+
+            <button type="submit" class="btn_class">Upload</button>
+        </form>
+    </div>
+
+</body>
+</html>
+

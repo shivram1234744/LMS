@@ -1,0 +1,1018 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <link href="~/Content/css/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/css/all.css" rel="stylesheet" />
+
+    <style>
+        .accordian {
+            background-color: white;
+            padding: 4px 6px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            box-shadow: 1px 1px 3px rgba(255,205,255,1);
+            cursor: pointer;
+        }
+
+        .question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        body{
+            overflow-x:hidden;
+        }
+
+        .icon {
+            margin-right: 16px;
+            transition:transform 0.8s;
+
+        }
+
+            .icon.active {
+                transform: rotate(-180deg);
+            }
+
+        .answer {
+            color: brown;
+            max-height: 0;
+            overflow: hidden;
+            transition: transform 0.8s;
+        
+        }
+
+           
+
+        :root {
+            --color1: #1cb69a;
+            --color2: #ee4a62;
+            --color3: #1f2432;
+        }
+
+        .bg-mycolor1 {
+            background: var(--color1);
+        }
+
+        .bg-mycolor2 {
+            background: var(--color2);
+        }
+
+        .bg-mycolor3 {
+            background: var(--color3);
+        }
+
+        .txt-color1 {
+            color: var(--color1) !important;
+        }
+
+
+        .txt-color2 {
+            color: var(--color2) !important;
+        }
+
+        .txt-color3 {
+            color: var(--color3) !important;
+        }
+
+        .ic {
+            border: 1px solid white;
+            height: 20px;
+            width: 20px;
+            line-height: 20px;
+            transition: all .6s;
+        }
+
+            .ic:hover {
+                border: 1px solid var(--color1);
+                color: var(--color1);
+                transition: all .6s;
+                transform: rotate(360deg);
+            }
+
+        .t1 {
+            font-size: 14px;
+        }
+
+            .t1 a {
+                text-decoration: none;
+                color: white;
+            }
+
+        #menu {
+            background: transparent !important;
+        }
+
+        .slider {
+            min-height: 450px;
+           
+            background-attachment: fixed;
+            background-image: url('../../content/images/courses-02.jpg');
+            background-size: cover;
+        }
+
+        .login {
+            background: rgba(255,255,255,.2);
+            margin-top: 10%;
+            padding: 4%;
+            backdrop-filter: blur(3px);
+            color: white;
+        }
+
+        .form-control {
+            border-radius: 0px !important;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        .btn1 {
+            height: 50px;
+            width: 120px;
+            border: none;
+            color: white;
+        }
+
+        .sicon {
+            height: 90px;
+            width: 90px;
+            background: var(--color2);
+            text-align: center;
+            line-height: 90px;
+            border-radius: 50%;
+            font-size: 40px;
+            color: white;
+        }
+    </style>
+    <script>
+        function demo() {
+            alert("hello");
+        }
+
+    </script>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row t1 bg-mycolor3 text-light text-center py-1" id="home">
+            <div class="col-sm-4">
+                <a href="#">FAQs</a> |
+                <a href="#">Contact & Support</a> |
+                <a href="#" class="txt-color2">Sign Up</a> |
+                <a href="#" class="txt-color2">Sign In</a> |
+            </div>
+            <div class="col-sm-4">
+                Welcome to My Learning Management Software
+            </div>
+            <div class="col-sm-4">
+                <i class="fa-brands fa-facebook ic"></i>
+                <i class="fa-brands fa-twitter ic"></i>
+                <i class="fa-brands fa-youtube ic"></i>
+                <i class="fa-brands fa-instagram ic"></i>
+                <i class="fa-brands fa-linkedin ic"></i>
+
+            </div>
+        </div>
+        <div class="row t2 py-4 shadow bg-body-tertiary rounded">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <div class="row">
+                    <div class="col-sm-3 fs-4 pt-1 mt-3">
+                        Indeed <b class="txt-color1">
+                            Learning
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </b>
+                    </div>
+                    <div class="col-sm-5">
+
+                        <!-- Start Menu -->
+                        <nav class="navbar navbar-expand-lg bg-body-tertiary p-0" id="menu">
+                            <div class="container-fluid">
+
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNav">
+                                    <ul class="navbar-nav  mt-4">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" aria-current="page" href="#home"><i class="fa-solid fa-house"></i> Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#about">About Us</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#contact">Contact us</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#register">Register</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#faqs">FAQ's</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#contact">Contact Us</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="/home/adminlogin">Admin login</a>
+                                        </li>
+
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </nav>
+                        <!-- End Menu -->
+
+                    </div>
+                    <div class="col-sm-2">
+                        <i class="fa-regular fa-envelope txt-color2  mt-4"></i>
+                        <b>Mail Us</b><br />
+                        ay6945565@gmail.com
+                    </div>
+                    <div class="col-sm-2">
+                        <i class="fa-solid fa-phone txt-color2  mt-4"></i>
+                        <b>Call Us</b><br />
+                        +91,9935352868
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-1 pt-2 text-center">
+                <img src="~/Content/categorypic/abc.jpg" height="50px" width="50px" style="margin:0px;padding:0px;border-radius:50px;boder:2px solid black" />
+                <p>Shivram Yadav</p>
+            </div>
+        </div>
+        <div class="row t3 bg-mycolor1">
+            <div class="col-sm-3"></div>
+            <div class="col-sm-6">
+
+            </div>
+            <div class="col-sm-3"></div>
+        </div>
+        <div class="row slider rounded-0" style="border-radius:0px !important">
+            <div class="col-sm-12 p-0" style="background:rgba(0,0,0,.4);">
+                <div class="row">
+                    <div class="col-sm-1"></div>
+                    <div class="col-sm-10">
+                        <div class="row">
+                            <div class="col-sm-7 text-light">
+                                <div class="fs-1 text-light"
+                                     style="line-height:43px;margin-top:18%;">
+                                    Learn <b class="txt-color2">200+</b>
+                                    <br />Best online courses from
+                                    <br />Indeed Learning
+                                </div>
+                                <b>Learn from Best Intructor</b><br />
+                                <i>Training || Development || Placement</i><br /><br />
+                                <a href="#" class="btn bg-mycolor2 text-light">Register <i class="fa-solid fa-arrow-right"></i></a>
+
+                            </div>
+                            
+                            <div class="col-sm-5 login mb-5">
+                                <form method="post" action="/home/login">
+                                    Username<br />
+                                    <input type="email" class="form-control shadow mb-3 bg-body-tertiary"
+                                           placeholder="Username" name="email" />
+                                    Password<br />
+                                    <input type="password" class="form-control shadow mb-3 bg-body-tertiary"
+                                           placeholder="Password" name="password" />
+                                    <input type="submit" class="btn1 bg-mycolor2" value="Login" />
+                                </form>
+                            </div>
+                       
+                        </div>
+                    </div>
+                    <div class="col-sm-1"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row services py-5 text-center">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <i class="fa-solid fa-code sicon"></i><br />
+                        <h2 class="text-uppercase">Development</h2>
+                        <b>Software & Website Development</b>
+                        <p>Crafting Dynamic Solutions in Software and Web Development Services</p>
+                    </div>
+                    <div class="col-sm-4">
+                    <i class="fa-sharp fa-solid fa-magnifying-glass sicon"></i>
+                        <h2 class="text-uppercase">Research</h2>
+                        <b>Research,Analysis &Aacute; Testing</b>
+                        <p>Elevating Industries through Research,
+                        Analysis &Aacute; Innovation Expertise</p>
+                    </div>
+                    <div class="col-sm-4">
+
+                        <i class="fa-sharp fa-solid fa-shield sicon"></i>
+                        <h2 class="text-uppercase">Training</h2>
+                        <b>Tchnology Training & Educational Services</b>
+                        <p>Elevating Industries Research ,Analysis &Aacute; Innovation Expertise</p>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        <hr />
+
+        <!--about us-->
+        <div class="container-fluid" style="height:500px">
+           
+            <div class="row" style="height:50px">
+
+                <div class="text-center mb-0" style="line-height:20px !important;">
+                    <p class="fs-3 mt-2">
+                        About
+
+                        <b class="txt-color2">  Us </b>
+                    </p>
+                    <a href="https://www.techpile.in/"style="text-decoration:none" class="text-primary ">https://www.techpile.in/</a>
+                    <hr class="w-25 m-auto bg-danger" />
+                </div>
+
+            
+            </div>
+
+          <div class="container" style="height:250px">
+            <div id="about" class="row aboutus mt-5 ms-3" style="height: 250px; background-color: rgba(9, 221, 235,0.2); border-radius: 20px">
+
+
+                <div class="col-sm-3 ps-3   shadow p-3">
+                    <div class="ps-4 mt-0">
+                        <i class="fa-brands fa-squarespace fs-2 mt-1 p-1"></i>
+                        <h3 class="text-danger">Our Philosophy</h3>
+                        <p class="p-0"> An Online Education Platform that aims to cultivate  future philosophers and inspire
+                        the next genseration of great thinkers .</p>
+                    </div>
+                </div>
+                <div class="col-sm-3 ps-3  shadow p-3">
+                    <div class="ps-4">
+                        <i class="fa-solid fa-location-dot fs-2 mt-1 p-1"></i>
+                        <h3 class="text-danger">Our Mission</h3>
+                        <p class="p-0">A liarning portal is a website or online platform that provides access to learning 
+                        resourcdes and content. Faster upskilling:Learning portal can help with upskilling capabilities. </p>
+                    </div>
+                </div>
+                <div class="col-sm-3 ps-3  shadow p-3 ">
+                    <div class="ps-4">
+
+                        <i class="fa-duotone fa-solid fa-book fs-2 mt-1 p-1"></i>
+                        <h3 class="text-danger">Our Vission</h3>
+                        <p class="p-0">Our vision for learning ,is an approach that describes the skills,knowledge 
+                        and expertise students must master to succeed for a future that is rapidly changing.</p>
+                    </div>
+                </div>
+                <div class="col-sm-3 ps-3  shadow p-3">
+                    <div class="ps-4">
+                        <i class="fa-sharp fa-solid fa-thumbs-up fs-2 mt-1 p-1"></i>
+                        <h3 class="txt-color2">Key of Success</h3>
+                        <p class="p-0">Learners want to focus on learning,so the portal should be straightforward to use.
+                        It's also important for the organization to save time and money training people on how the portal works.</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+            </div>
+            
+            
+            <div class="row bg- mt-5  mb-3  ms-3" style="height:400px">
+                <div class="col-sm-6 mt-1 mx-0 ">
+                    <h1 class="ms-4 ">About Us</h1>
+
+                    <p class="ms-4">
+                        Welcome to Indid Learning .At Indid Learning,we beleave in the power of educatoin to transform lives.Our mission is to provide
+                        a comperhesive and user -friendly plateform that impowers learners ,educaters,and organizations to achieve their
+                        educational goals through innovative technology and exeptional content .
+                    </p><br />
+                    <p class="ms-4">
+                        Our mission is to make learning accessible ,engaging ,and effective for everyone.
+                        We strive to bridge the gap between traditional and digital education by offering a
+                        versatile .Learning Management System That supports a wide range of learning styles and
+                        educational needs .Whether you're a student aiming to expand your knowledge ,an instuctor looking to
+                        deliver dynamic courses,or an organization seeking to train and upskill your team ,[lms name]is here to help you
+                        succeed.
+                        <br />  <button class="bg-info mt-2 ms-2" style="height:40px;width:100px">Contact Us</button>
+                </div>
+                <div class="col-sm-6 mx-0 mt-1">
+                    <img src="~/Content/images/about-1.jpg"  height="400px" width="660px" style="margin-left:50px;margin-top:0px; margin-bottom:20px" />
+                </div>
+
+
+            
+            </div>
+
+            </div>
+
+
+
+
+            <div class="container-fluid" style="height:200px;border-radius:30px">
+                <div class="row  " style="height: 200px; background: rgba(9, 221, 235,0.1); border-radius: 30px;margin-top:50px;">
+                    <div class="col-sm-3 p-0 m-0 text-center">
+
+                        <i class="fa-solid fa-user  fs-1 m-2 sicon"></i><br />
+                        <p class="fs-2">5427</p>
+                        <p class="pt-0">Treders</p>
+                    </div>
+                    <div class="col-sm-3  p-0 m-0 text-center">
+
+                        <i class="fa-duotone fa-solid fa-graduation-cap  fs-1 mt-2 sicon"></i><br />
+                        <p class="fs-2">427</p>
+                        <p class="pt-0">Courses</p>
+                    </div>
+                    <div class="col-sm-3  p-0 m-0 text-center">
+
+                        <i class=" fa-solid fa-users  fs-1 mt-2 sicon" ></i><br />
+                        <p class="fs-2">5427</p>
+                        <p class="pt-0">Students</p>
+                    </div>
+                    <div class="col-sm-3  p-0 m-0 text-center">
+
+                        <i class="fa-solid fa-globe fs-1 mt-2 sicon" ></i><br />
+                        <p class="fs-2">542</p>
+                        <p class="pt-0">country</p>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <hr />
+
+
+
+
+
+            <div class="container-fluid mt-2" style="height: 350px; background: rgba(0, 0, 0,0.1);">
+                <div class="row bg-" style="height:350px">
+                    <div class="col-sm-3"></div>
+                    <div class="col-sm-6 bg- text-center mt-3 ">
+
+                        <img src="~/Content/images/7.png" class="mt-3 border border-3 border-black" style="border-radius:50px; width:100px; height:100px" />
+                        <h3>Rahul Soni</h3>
+                        <p>director</p>
+                        <br />
+                        <p class="mb-3">
+                            Welcome to Indid Learning .At Indid Learning,we beleave in the power of educatoin to transform lives.Our mission is to provide
+                            a comperhesive and user friendly plateform that impowers learners ,educaters,and organizations to achieve their
+                            educational goals through innovative technology and exeptional content .
+                        </p>
+                    </div>
+                    <div class="col-sm-3"></div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+            <div class="container-fluid bg-" style="height: 350px; background: rgba(0, 0, 0,0.1);">
+                <div class="row mt-2" style="height:350px; background:">
+                    <div class="col-sm-3"></div>
+                    <div class="col-sm-6 text-center mt-5">
+                        <h3>Best Education Campus On Your Time</h3>
+                        <p>Scholership Facility</p>
+                        <p>
+                            Our mission is to make learning accessible ,engaging ,and effective for everyone.
+                            We strive to bridge the gap between traditional and digital education by offering a
+                            versatile .Learning Management System That supports a wide range of learning styles and
+                            educational needs .Whether you're a student aiming to expand your knowledge ,an instuctor looking to
+                            deliver dynamic courses,or an organization seeking to train and upskill your team ,[lms name]is here to help you
+                            succeed.
+                        </p>
+                        <button type="button" class="bg-primary text-white" style="height:30px;width:100px;border:none">Enroll now</button>
+
+
+                    </div>
+                    <div class="col-sm-3"></div>
+                </div>
+            </div>
+            
+
+           
+            <div class="container-fluid" style="height:500px;">
+                <h2 class="p-2 pt-3" style="margin-left:50px">Our Trainers</h2>
+                <div class="row mt-2" style="height: 300px; background: rgba(255, 255, 255,0.4);">
+
+                    <div class="col-sm-3 " style="">
+                        <div class="card " style="width: 18rem;height:200px;text-align:center;margin-left:50px">
+                            <img src="~/Content/images/7.png" style="height:300px"class="card-img-top" alt="..." >
+                            <div class="card-body">
+                                <h5 class="card-title">Rahul Soni</h5>
+                                <p class="card-text">Mannaging Directer</p>
+                               
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" style="">
+                        <div class="card" style="width: 18rem; text-align: center; margin-left: 50px">
+                            <img src="~/Content/images/8.png"style="height:300px" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Divya Rai</h5>
+                                <p class="card-text">Project Manager</p>
+                                @* <a href="#" class="btn btn-primary">Go somewher</a>*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3" style="">
+                        <div class="card" style="width: 18rem; text-align: center; margin-left: 30px">
+                            <img src="~/Content/images/du.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Durgesh Nandani</h5>
+                                <p class="card-text">.</p>
+                              
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3" style="border:1px">
+                        <div class="card" style="width: 18rem; text-align: center">
+                            <img src="~/Content/images/dh.jpeg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Dhirendra Kumar Maurya</h5>
+                                <p class="card-text">Instructor</p>
+                              
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @*   <div class="container-fluid" style="height:200px">
+                <div class="row mx-0 p-0 bg-mycolor1" style="height:200px;border-radius:20px">
+                    <div class="col-sm-10">
+                        <p><h2>    EDULEARN:</h2><h3>fully resposive template in the market</h3></p>
+                        <p>Exclusive multi-purpose lightweighte with powerfull featurs</p>
+                    </div>
+                    <div class="col-sm-2">
+                        <button type="button" class="bg-primary text-white" style="height:40px;width:150px;border-radius:10px;text-center;margin-top:40px">Purchase now</button>
+                    </div>
+                </div>
+            </div>
+            *@
+
+        
+        
+        <!--enf about us-->
+        <hr />
+
+            <div class="container-fluid"style="height:700px" id="register">
+        <div class="row register py-5" style="height:700px">
+            <div class="text-center " style="line-height:20px !important;">
+                <p class="fs-3 mt-3">
+                    Regiter
+                    <b class="txt-color2">
+                        Here..
+                        <i class="fa-regular fa-user"></i>
+                    </b>
+                </p>
+                dummy text of the printing psum has been
+                the industry's stan
+            </div>
+          
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <div class="row">
+                    <form method="post" action="/home/saveuser" enctype="multipart/form-data">
+                        <div class="col-sm-12 p-5 mt-4" style="    background: rgba(9, 221, 235,0.1);">
+                            @*background:#1cb69a1c;*@
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    Name<br /><input type="text" name="txt_name"
+                                                     placeholder="Name.."
+                                                     class="form-control mb-3 shadow bg-body-tertiary border-0" />
+                                </div>
+                                <div class="col-sm-6">
+
+                                    Email<br /><input type="email" name="txt_email"
+                                                      placeholder="Email.."
+                                                      class="form-control mb-3 shadow bg-body-tertiary border-0" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    Mobile<br /><input type="number" name="txt_mobno"
+                                                       placeholder="Name.."
+                                                       class="form-control mb-3 shadow bg-body-tertiary border-0" />
+                                </div>
+                                <div class="col-sm-6">
+
+                                    Profile Picture<br /><input type="file" name="file_profile"
+                                                                placeholder="Email.."
+                                                                class="form-control mb-3 shadow bg-body-tertiary border-0" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    Course and Branch<br />
+                                    <select class="form-control mb-3 shadow bg-body-tertiary border-0" name="ddl_course">
+                                        <option>--Select Course--</option>
+                                        <option>Diploma (CS/IT)</option>
+                                        <option>Diploma (Electronics)</option>
+                                        <option>Diploma (Civil)</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    Year<br />
+                                    <select class="form-control mb-3 shadow bg-body-tertiary border-0" name="ddl_year">
+                                        <option>--Select Year --</option>
+                                        <option>1st Year</option>
+                                        <option>2st Year</option>
+                                        <option>3st Year</option>
+                                        <option>4st Year</option>
+                                        <option>Passout</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    Select Batch<br />
+
+                                    <select class="form-control mb-3 shadow bg-body-tertiary border-0" name="ddl_batch">
+
+                                        <option>-- Select Batch--</option>
+                                        @if (ViewBag.table1.Rows.Count > 0)
+                                        {
+                                            foreach (var row in ViewBag.table1.Rows)
+                                            {
+                                                <option value="@row[0]">@row[1]</option>
+                                            }
+                                        }
+
+
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    Password<br />
+                                    <input type="password" name="txt_password"
+                                                      
+                                                         class="form-control mb-3 shadow bg-body-tertiary border-0" placeholder="enter password" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <br /> <input type="submit"
+                                                  class="form-control mb-3 shadow bg-mycolor1 border-0 w-25" />
+                                </div>
+
+                            </div>
+
+                        </div>
+                        </form>
+
+                </div>
+            </div>
+            <div class="col-sm-1"></div>
+
+        </div>
+                </div>
+
+
+            
+        <!--faqs strat--><div class="container-fluid w-75 m-auto">
+            <div class="row faqs bg-" style="min-height: 700px; background: rgba(9, 221, 235,0.1);margin-top:50px" id="faqs">
+                <div class="text-center " style="line-height:3px !important;margin-bottom:30px">
+
+                  
+                    <h3>
+                        Frequently Asked Questions<b> (FAQ) ?</b>
+                    </h3>
+                    <hr class="w-25 m-auto bg-danger" />
+                </div>
+
+              
+                <div class="accordian" style="border:2px solid red;border-radius:10px">
+                    <div class="question">
+                        <h4>1.What is Indid learning?</h4>
+                        <i class="icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Indid Learning is an online platform designed to facilitate learning and training.
+                            It allows educators to create, manage, and deliver courses, while providing tools for
+                            students to engage with course materials and track their progress.
+                        </p>
+                    </div>
+
+
+                </div>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>2.How can I access my course materials?</h4>
+                        <i class=" icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Once enrolled, go to your dashboard, select the course from your list, and you’ll be directed
+                            to the course materials, including lectures, readings, and assignments.
+
+
+                        </p>
+                    </div>
+                </div>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>3.What  should I do if I forgate my password?</h4>
+                        <i class="icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Click on the “Forgot Password” link on the login page. Follow the instructions to reset your
+                            password. You will
+                            need access to the email address associated with your account.
+                        </p>
+                    </div>
+                </div>
+                <div class="accordian" style="border: 1px solid red; border-radius: 10px; margin-bottom: 50px;">
+                    <div class="question">
+                        <h4>4.How do I submit assignment?</h4>
+                        <i class="icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Access the assignment section within your course. Follow the instructions to upload your work. Ensure that
+                            your submission meets the format and deadline requirements specified by the instructor.
+                            Creating an FAQ for a Learning Management System (LMS) involves covering a range of topics to help users
+                            navigate the system effectively. Here’s a general template you might use:
+                        </p>
+                    </div>
+                </div><br />
+                <h3>
+                    For Students:
+                </h3>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>1.How do I enroll in a course?</h4>
+                        <i class=" icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Go to the course catalog, find the course you’re interested in, and click “Enroll.” If enrollment
+                            requires approval, you may need to wait for confirmation.
+                        </p>
+                    </div>
+                </div>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>2.How can I access my course materials?</h4>
+                        <i class=" icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Once enrolled, go to your dashboard, select the course from your list,
+                            and you’ll be directed to the course materials, including lectures, readings, and assignments.
+
+
+
+                        </p>
+                    </div>
+                </div>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>3.Who should I contact if I have questions about the course content?</h4>
+                        <i class=" icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Reach out to your course instructor or teaching assistant via the LMS messaging 
+                            system or the contact information provided in the course syllabus.
+
+
+
+                        </p>
+                    </div>
+                </div>
+                <h3>For Instructurs:</h3>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>
+                            1, How do I create a new course?
+                        </h4>
+                        <i class=" icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Log in to your instructor account, navigate to the “Course Management” section,
+                            and select “Create New Course.” Follow the prompts to set up your course, including adding content and setting up grading criteria.
+
+
+                        </p>
+                    </div>
+                </div>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>2. How can I grade assignments?</h4>
+                        <i class=" icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Go to the “Grades” section of the course management area.
+                            Select the assignment or test you wish to grade and enter your feedback and scores.
+
+
+
+                        </p>
+                    </div>
+                </div>
+                <div class="accordian" style="border: 2px solid red; border-radius: 10px">
+                    <div class="question">
+                        <h4>3. How do I communicate with my students?</h4>
+                        <i class=" icon active fa-solid fa-caret-down"></i>
+                    </div>
+                    <div class="answer active">
+                        <p>
+                            Use the LMS messaging system or the course announcement
+                            feature to communicate important information, feedback, or updates to your students.
+
+
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+
+
+                
+        <!--end faqs-->
+
+        <!--contact us start-->
+        
+        
+        <div class="container-fluid"style="margin-top:50px;margin-bottom:20px"id="contact">
+        <div class="row contactus" style="min-height: 500px;  background: rgba(9, 221, 235,0.1);" id="contact">
+            <div class="text-center" style="line-height:20px !important;">
+                <p class="fs-3 mt-3">
+                    Contact
+                    <b class="txt-color2">
+                        Us
+
+                    </b>
+                    <i class="fa-solid fa-phone text-danger fs-3"></i>
+                </p>
+               
+            </div>
+            <div class="col-sm-8 " style="height:700px">
+                <div>
+                    <h2 class="ms-4 mt-5 p-0">Send Message</h2>
+                    <p class="ms-4  p-0">it is a long established fact the a reader will be distracted by the readable content of a page</p>
+                    <div class="container " style="height:200px">
+                        <div class="row" style="height:200px">
+
+                            <form method="post" action="/home/savemsg">
+
+
+
+                            
+                                <input type="text" name="name" class="mt-2 w-100 ms-3" placeholder="Name" /><br />
+
+                                <input type="text" name="Email" class="mt-2 w-100 ms-3" placeholder="Email" /><br />
+
+                                <input type="number" name="phone" class="mt-2 w-100 ms-3" placeholder="Mobil number" /><br />
+
+                                <input type="text" name="subject" class="mt-2 w-100 ms-3" placeholder="Subject" /><br />
+                                <input type="date" name="subject" class="mt-2 w-100 ms-3" placeholder="date" /><br />
+
+
+
+                                <textarea class="ms-3" rows="7" style="resize:non;margin-top:10px;width:950px  " name="msg" placeholder="Message"></textarea><br /><br />
+                                <input type="submit" value="submit" style="border:5x solid black;background:blue;height:40px;width:120px;margin-left:30px;color:white;padding:10px;border-radius:3px" />
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-sm-4 ">
+                <div class="row bg " style="height:450px;width:350px;margin-top:40px;margin-left:20px;background-color:darkturquoise;border-radius:20px">
+                    <h2 class="text-white ms-2 mt-2">Contact info</h2>
+                    <p class="text-white ms-2">it is a long established fact the a reader will be distracted</p>
+                    <hr class="text-white" />
+                    <p class="ms-2 text-white"> <i class="fa-solid fa-location-dot txt-color2"></i>  123,lorem ipsome,uttar pradesh,<br />FL-12345 usa</p>
+                    <p class="text-white ms-2"> <i class="fa-solid fa-phone txt-color2"></i>  +(1) 123-878-1649</p>
+                    <p class="text-white ms-2">  <i class="fa-regular fa-envelope txt-color2"></i> info@gmail.com</p>
+                    <hr class="text-white" />
+                    <p class="ms-2 text-white">Follow Us</p> <br />
+                    <div class="text-white fs-3 ms-2 mb-1">
+                        <i class="fa-brands fa-facebook text-primary"></i>
+                        <i class="fa-brands fa-twitter m-2 text-primary"></i>
+                        <i class="fa-brands fa-youtube  text-danger"></i>
+                        <i class="fa-brands fa-instagram m-2 text-danger"></i>
+                        <i class="fa-brands fa-linkedin text-primary"></i>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+
+        </div>
+        
+        <!--end contact us-->
+        <div class="container-fluid bg-"style="height:420px">
+            <div class="row" style="height:420px">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.161301648797!2d80.96384467522381!3d26.
+                        89837547665573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39995785d5f7f1a5%3A0xffa47f1efe103f0d!2sTechpil
+                        e%20Technology%20Pvt.%20Ltd.%20%7C%7C%20Internet%20website%20developers!5e0!3m2!1sen!2sin!4v1727076815499!5m2!1sen!2sin"
+                        width="1200" height="450" style="border:0;" allowfullscreen=""
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        </div>
+        <hr />
+
+
+
+            
+
+        <div class="row ufooter bg-dark text-white" style="height:300px;">
+            <div class="col-sm-3  ">
+                <img src="~/Content/images/techpile.png" height="60px" width="60px" style="margin-left:30px;margin-top:43px" />
+                <p class="ms-5">
+                    Lorem Ipsum is simply dummy
+                    text o
+                    f the printing and typesetting industry. Lorem Ipsum has been the indusry
+                </p><br />
+                <p class="ms-5">Add:70 80 upper st nr 2</p>
+                <p class="ms-5">Call:+91 9987876534</p>
+                <p class="ms-5">Email:ay67877867@gmail.com</p>
+            </div>
+            <div class="col-sm-3  bg-">
+                <h3 class="" style="margin-top:43px">Online Plateform</h3><br />
+                <p style="">About</p>
+                <p>Courses</p>
+                <p>Instructor</p>
+                <p>Events</p>
+                <p>Instructor profile</p>
+                <p>Purchase Guide</p>
+            </div>
+            <div class="col-sm-2 bg-">
+                <h3 style="margin-top:43px">Links</h3><br />
+                <p>Contact Us</p>
+                <p>Gallery</p>
+                <p>News and Articals</p>
+                <p>FAQ's</p>
+                <p>Sign/Registration</p>
+                <p>Comming soon</p>
+            </div>
+            <div class="col-sm-4  bg-">
+                <h3 style="margin-top:40px">Contact Us</h3><br />
+                <p>Enter your email address to register to our newsletter subscription</p>
+                <input type="email" name="" placeholder="Your Email" /><button style="height:40px ;border-radius:10px;border:none;background:green; color:white;margin-left:10px">Subscribe</button><br />
+                <i class="fa-brands fa-facebook  text-primary mt-3"></i>
+                <i class="fa-brands fa-twitter ms-3 text-primary  mt-3"></i>
+                <i class="fa-brands fa-youtube ms-3 text-danger  mt-3"></i>
+                <i class="fa-brands fa-instagram ms-3   mt-3" style="color:pink"></i>
+                <i class="fa-brands fa-linkedin ms-3 text-primary  mt-3"></i>
+            </div>
+            
+
+        </div>
+        <div class="row bfooter bg-mycolor3 text-light text-center py-2">
+            <div class="col-sm-6">
+                Developed By : Er  Shivram yadav
+            </div>
+            <div class="col-sm-6">
+                &copy; Techpile Technology Pvt. Ltd.
+            </div>
+        </div>
+    
+    <script src="~/Content/js/bootstrap.bundle.js"></script>
+    <script>
+        const accordians = document.querySelectorAll('.accordian');
+
+        accordians.forEach(accordian => {
+            const icon = accordian.querySelector('.icon');
+            const answer = accordian.querySelector('.answer');
+
+            accordian.addEventListener('click', () => {
+
+                if (icon.classList.contains('active')) {
+                    icon.classList.remove('active');
+                    answer.style.maxHeight = null;
+                }
+                else {
+                    icon.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight+'px';
+                }
+            })
+        })
+
+
+
+    </script>
+
+</body>
+</html>

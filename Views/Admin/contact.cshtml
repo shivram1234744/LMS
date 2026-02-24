@@ -1,0 +1,156 @@
+﻿
+@{
+    ViewBag.Title = "contact";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<html>
+<head>
+    <title>Contact Form</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right,#f0f4f8,#d9e2ec);
+       
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: auto;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 20px rgba(0,0,0,1);
+            width: 400px;
+            transition: transform 0.3s;
+        }
+
+            .form-container :hover {
+                transform: translateY(-5px);
+            }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        .text_desc {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        txt_desc:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        .txt_desc {
+            resize: vertical;
+        }
+
+        .btn_class {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+            .btn_class:hover {
+                background-color: #4CAF50;
+            }
+    </style>
+
+</head>
+<body>
+    <div class="container-fluid  b pt-3">
+        <div class="row  b">
+            @*
+            <div class="col-sm-4">
+        <div class="form-container">
+            <form method="post" action="/admin/savemsg">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" class="txt_title" placeholder="Enter your name" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="Email" class="add_email" placeholder="Enter your email" required>
+                <label for="mobil_no">Mobil No</label>
+                <input type="number" id="mobil_no" name="phone" class="txt_num" placeholder="Enter your mobil number" required>
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" class="txt_title" placeholder="Enter your subject" required>
+                <label for="message">Message</label>
+                <textarea id="message" class="txt_desc" name="msg" rows="4" placeholder="Enter your message" required></textarea>
+                <button type="submit" class="btn_class">Submit</button>
+            </form>
+        </div>
+        </div>
+
+
+            *@
+
+            <div class="col-sm-12 m-auto">
+                <div class="table-container">
+                    <h2 class="mb-4 ">Manage <b class="text-danger">Enquery</b></h2>
+                    <table class="table table-bordered table-hover" id="myTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Sr</th>
+                                <th> Name</th>
+                                <th>Mobil number</th>
+                                <th>Emailid</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.data.Rows.Count > 0)
+                            {
+
+                                foreach (var row in ViewBag.data.Rows)
+                                {
+                                    <tr>
+                                        <td>@row[0]</td>
+                                        <td>@row[1]</td>
+                                        <td>@row[2]</td>
+                                        <td>@row[3]</td>
+                                        <td>@row[4]</td>
+                                        <td>@row[5]</td>
+                                        <td>@row[6]</td>
+
+
+                                    </tr>
+                                }
+                            }
+
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+    </body>
+</html>
+
