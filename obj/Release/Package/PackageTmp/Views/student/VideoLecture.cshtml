@@ -1,0 +1,107 @@
+﻿
+@{
+    ViewBag.Title = "VideoLecture";
+    Layout = "~/Views/Shared/studentLayout.cshtml";
+}
+<style>
+    .btnplay {
+        top: 45%;
+        left: 45%;
+    }
+
+    .btnfix {
+        bottom: 5%;
+        right: 2%;
+        border-radius: 3px;
+    }
+</style>
+
+<div class="container">
+    <div class="fs-3 text-center">Video<b class="txt_color2">Lectures</b></div>
+    <div class="row">
+      
+
+
+
+       
+        @if (ViewBag.video.Rows.Count > 0)
+        {
+            foreach (var row in ViewBag.video.Rows)
+            {
+                <div class="col-sm-4 mt-3">
+                    <div class="card mx-auto border-0 shadow-lg p-2 position-relative rounded-3" style="width: 18rem;">
+                        <a href="#">
+                            <div class="position-relative">
+                                <img src="~/Content/videopic/@row[6]" class="card-img-top img-fluid m-2" style="height:200px" data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="setimg('@row[5]')" alt="...">
+
+                                <div class="position-absolute top-0 start-0 bg-mycolor2  badge">LMS</div>
+                                <div class="position-absolute btnplay"><i class="fa-solid fa-circle-play  fs-3 text-info px-1 "></i></div>
+                                <div class="position-absolute btnfix bg-mycolor2 text-light ">@row[7]</div>
+                            </div>
+                        </a>
+                        <div class="card-body">
+
+                            <h5 class="card-title text-center">@row[1]</h5>
+                            <p>Introduction to python and how to print first program in python</p>
+
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                <strong>NO VIDEO FOUND!</strong> Admin has not aploaded any video for your batch in this category till date.
+                please wait...
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                </button>
+
+
+            </div>
+        }
+    </div>
+</div>
+
+
+
+
+<!-- Modal -->
+<!-- Button trigger modal -->
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <!--modal header-->
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1><!--modal title-->
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" 
+ onclick="document.getElementById('videoframe').src=''"
+></button><!--modal button-->
+            </div>
+            <div class="modal-body">
+                <!--modal body-->
+
+                <iframe id="videoframe" width="750" height="315" src=""
+                        title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+         encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-
+         cross-origin" allowfullscreen></iframe>
+
+            </div>
+            <div class="modal-footer">
+                <!--modal footer-->
+                <button type="button" class="btn btn-secondary " data-bs-dismiss="modal"  onclick="document.getElementById('videoframe').src=''">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function setimg(link) {
+        alert(link);
+        document.getElementById("videoframe").src = link;
+        iframe.src = iframe.src; 
+    }
+    </script>

@@ -1,0 +1,65 @@
+﻿
+@{
+    ViewBag.Title = "manageassignment";
+    Layout = "~/Views/Admin/Add.cshtml";
+}
+
+<div class="row fs-3 pt-1 m-3 text-center ">
+    <span>
+        manage assignment<b class="txt-mycolor1">
+            Uploaded by students
+
+
+        </b>
+    </span>
+</div>
+<div class="row m-3">
+    <table class="table table-borderd table-hover" id="myTable">
+        <thead class="table-dark text-uppercase">
+            <tr>
+                <th>
+                    Task No
+                </th>
+                <th>Task Subject</th>
+                <th>Task title</th>
+                <th>Uploaded by</th>
+                <th>Last date</th>
+                <th>Uploaded on</th>
+                <th>Submitted by</th>
+                <th>Mobil no</th
+                <th>Course</th>
+                <th>Year</th>
+                <th>Answer file</th>
+                <th>
+                    Submitted on
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ViewBag.assignment.Rows.Count>0)
+            {
+                foreach(var row in ViewBag.assignment.Rows)
+                {
+                    <tr>
+                        <td>@row["taskno"]</td>
+                        <td>@row["subject"]</td>>
+                        <td>@row["title"]</td>
+                        <td>@row["teacher"]</td>
+                        <td>@row["lastdate"]</td>
+                        <td>@row["date"]</td>
+                        <td>@row["name"]</td>
+                        <td>@row["phone"]</td>
+                        <td>@row["course"]</td>
+                        <td>@row["year"]</td>
+                        <td>
+                            <a href="~/Content/answerfile/@row["answerfile"]">
+                                <i class="fa-solid fa -download"></i></a>
+                        </td>
+                        <td>@row[4]</td>
+                    
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

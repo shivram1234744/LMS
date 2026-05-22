@@ -1,218 +1,193 @@
 ﻿<!DOCTYPE html>
-
 <html>
 <head>
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewBag.Title</title>
+
     <link href="~/Content/css/bootstrap.css" rel="stylesheet" />
-    <script src="~/Content/js/bootstrap.bundle.min.js"></script>
     <link href="~/Content/css/all.css" rel="stylesheet" />
-    <script src="~/Content/js/bootstrap.bundle.js"></script>
+
+    <script src="~/Content/js/bootstrap.bundle.min.js"></script>
+
     <style>
-        :root { 
-            --color1: #1cb69a;
-            --color2: #ee4a62;
-            --color3: #1f2432;
+        :root {
+            --c1: #1cb69a;
+            --c2: #ee4a62;
+            --c3: #1f2432;
         }
 
-        .bg-mycolor1 {
-            background: var(--color1);
+        .bg-c3 {
+            background: var(--c3);
         }
 
-        .bg-mycolor2 {
-            background: var(--color2);
+        .txt-c1 {
+            color: var(--c1) !important;
         }
 
-        .bg-mycolor3 {
-            background: var(--color3);
+        .navbar a {
+            color: #000 !important;
+            font-weight: 500;
         }
 
-        .txt-color1 {
-            color: var(--color1) !important;
-        }
-
-        .txt-color2 {
-            color: var(--color2) !important;
-        }
-
-        .txt-color3 {
-            color: var(--color3) !important;
-        }
-
-        .ic {
-            border: 1 px solid white;
-            height: 20px;
-            width: 20px;
-            line-height: 20px;
-        }
-
-            .ic:hover {
-                border: 1px solid var(--color1);
-                color: var(--color1);
-                transition: all .6s;
-                transform: rotate(360deg);
+            .navbar a:hover {
+                color: var(--c1) !important;
             }
 
-        .t1 {
+        .topbar {
             font-size: 14px;
         }
 
-            .t1 a {
-                text-decoration: none;
-                color: white;
+        .profile-img {
+            height: 45px;
+            width: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #000;
+        }
+
+        .menu-box {
+            background: #fff;
+        }
+
+        .logout-btn {
+            background: var(--c2);
+            color: white !important;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+            .logout-btn:hover {
+                background: darkred;
             }
 
-        #menu {
-            background: transparent !important;
+        .ic {
+            margin: 0 5px;
+            cursor: pointer;
         }
 
-        .slider {
-            min-height: 450px;
-            background: url('../Content/images/flower.jpeg');
-            background-size: cover;
-            background-attachment: fixed;
-        }
-
-        .login {
-            backdrop-filter: blur(5px);
-            background: rgba(255,255,255,.2);
-            margin-top: 10%;
-            padding: 3%;
-            color: white;
-        }
-
-        .form-control {
-            border-radius: 0px !important;
-            height: 50px;
-            margin-bottom: 10px;
-        }
-
-        .btn {
-            height: 50px;
-            width: 120px;
-            border: none;
-            color: white;
-        }
-
-        .sicon {
-            height: 90px;
-            width: 90px;
-            background: var(--color2);
-            text-align: center;
-            line-height: 100px;
-            font-size: 40px;
-            color: white;
-        }
+            .ic:hover {
+                color: var(--c1);
+                transition: 0.3s;
+            }
     </style>
 </head>
+
 <body>
-    <div class="container-fluid">
-        <div class="row t1 bg-mycolor3 text-light text-center py-1" id="home">
-            <div class="col-sm-4">
-                <a href="#">FAQs</a> |
-                <a href="#">Contact & Support</a> |
-                <a href="#" class="txt-color2">Sign Up</a> |
-                <a href="#" class="txt-color2">Sign In</a> |
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="container-fluid bg-c3 text-white py-1 topbar d-none d-md-block">
+        <div class="row">
+            <div class="col-md-4">
+                FAQs | Support | Contact
             </div>
-            <div class="col-sm-4">
-                Welcome to My Learning Management Software
+            <div class="col-md-4 text-center">
+                LMS Student Panel
             </div>
-            <div class="col-sm-4">
+            <div class="col-md-4 text-end">
                 <i class="fa-brands fa-facebook ic"></i>
                 <i class="fa-brands fa-twitter ic"></i>
-                <i class="fa-brands fa-youtube ic"></i>
                 <i class="fa-brands fa-instagram ic"></i>
-                <i class="fa-brands fa-linkedin ic"></i>
-
             </div>
-        </div>
-        <div class="row t2 py-4 shadow bg-body-tertiary rounded">
-            <div class="col-sm-1"></div>
-            <div class="col-sm-10">
-                <div class="row">
-                    <div class="col-sm-3 fs-4 pt-1 mt-3">
-                        Indeed <b class="txt-color1">
-                            Learning
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </b>
-                    </div>
-                    <div class="col-sm-8">
-
-                        <!-- Start Menu -->
-                        <nav class="navbar navbar-expand-lg bg-body-tertiary p-0" id="menu">
-                            <div class="container-fluid">
-
-                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                                    <span class="navbar-toggler-icon"></span>
-                                </button>
-                                <div class="collapse navbar-collapse" id="navbarNav">
-                                    <ul class="navbar-nav  mt-4">
-
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="~/student/Dashboard"><i class="fa-solid fa-border-all"></i> Dashboard</a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="~/student/VideoLecture"><i class="fa-solid fa-play"></i> Video Lecture</a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="~/student/Courses"><i class="fa-solid fa-graduation-cap"></i> Courses</a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="~/student/Task"><i class="fa-solid fa-bars-progress"></i> Task</a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="~/student/Softwarelit"><i class="fa-solid fa-file"></i> Software kit</a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="~/student/password"><i class="fa-solid fa-key"></i> Change password </a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="~/student/logout"><i class="fa-solid fa-lock-open"></i> LogOut</a>
-                                        </li>
-
-
-
-                                    </ul>
-                                </div>
-                            </div>
-                        </nav>
-                        <!-- End Menu -->
-
-                    </div>
-                    <div class="col-sm-1">
-                    
-                        @if (Session["email"] == null)
-                        {
-                            <script>
-                                alert("Please login first");
-                                window.location.href = "/home/index";
-                            </script>
-                        }
-                        else
-                        {
-                            <img src="~/Content/profilepic/@Session["picture"]" style="margin:0px;padding:0px;border-radius:50px;border:2px solid black;height:50px; width:50px;margin-left:10px" />
-                            <p>Welcome @Session["name"]</p>
-                        }
-                    </div>
-                   
-                </div>
-            </div>
-          
         </div>
     </div>
-        
-        <div class="row childpage"style="height:800px">
-            <div class="col-sm-12">
 
-                @RenderBody()
+    <!-- ================= HEADER ================= -->
+    <div class="container-fluid shadow py-2 menu-box">
+        <div class="row align-items-center">
+
+            <!-- LOGO -->
+            <div class="col-md-3 col-6">
+                <h4 class="m-0">
+                    Indeed <span class="txt-c1">Learning</span>
+                </h4>
+            </div>
+
+            <!-- MENU -->
+            <div class="col-md-7 col-6">
+
+                <nav class="navbar navbar-expand-lg p-0">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="menu">
+                        <ul class="navbar-nav ms-auto">
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="/student/Dashboard">Dashboard</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="/student/VideoLecture">Videos</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="/student/Courses">Courses</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="/student/Task">Task</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="/student/Softwarekit">Software Kit</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="/student/Password">Password</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link logout-btn" href="/student/Logout">Logout</a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </nav>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div class="col-md-2 d-none d-md-flex align-items-center justify-content-end">
+
+                @if (Session["email"] == null)
+                {
+                    <script>
+                        alert("Session expired. Please login again");
+                        location.href = "/home/index";
+                    </script>
+                }
+
+                else
+                {
+                    <img src="~/Content/profilepic/@Session["picture"]"
+                         class="profile-img me-2" />
+
+                    <div>
+                        <small>Welcome</small><br />
+                        <b>@Session["name"]</b>
+                    </div>
+                }
+
             </div>
 
         </div>
-        <div class="row bfooter bg-mycolor3 text-center text-light py-2">
-            &copy;techpile technology
+    </div>
+
+    <!-- ================= BODY ================= -->
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <div class="col-12">
+                @RenderBody()
+            </div>
         </div>
+    </div>
 
-    
+    <!-- ================= FOOTER ================= -->
+    <div class="container-fluid bg-c3 text-white text-center py-2 mt-4">
+        © Techpile Technology | Student Panel
+    </div>
+
 </body>
-
 </html>

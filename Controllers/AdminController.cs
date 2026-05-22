@@ -6,26 +6,30 @@ using System.Web.Mvc;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.WebPages;
+using System.Configuration;
 
 namespace Finalproject.Controllers
 {
     //hw save contact data in data base
     public class AdminController : Controller
     {
-        SqlConnection con = new SqlConnection
-               ("Data Source=LAPTOP-P06V49DQ\\SQLEXPRESS;Initial Catalog=LMS;" +
-               "Integrated Security=True;")
-               ;
+        //SqlConnection con = new SqlConnection
+        //       ("Data Source=LAPTOP-P06V49DQ\\SQLEXPRESS;Initial Catalog=LMS;" +
+        //       "Integrated Security=True;")
+        //       ;
+        SqlConnection con = new SqlConnection(
+    ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString
+);
         // GET: Admin
         public ActionResult Index()
         {
-           return View();
+            return View();
         }
         public ActionResult AddBatch()
         {
             //select all data from tbl_batch
             string query = "select * from tbl_batch order by sr desc";
-            SqlDataAdapter adapter = new SqlDataAdapter(query,con);
+            SqlDataAdapter adapter = new SqlDataAdapter(query, con);
             DataTable dt = new DataTable();
             adapter.Fill(dt);
 
@@ -52,7 +56,7 @@ namespace Finalproject.Controllers
             return View();
         }
 
-            public ActionResult videoSubmissionForm()
+        public ActionResult videoSubmissionForm()
         {
             //select batch & category
             //Query=a sda=b dt=table1
@@ -110,8 +114,8 @@ namespace Finalproject.Controllers
             b.Fill(c);
 
 
-            ViewBag.table1=dt;
-            ViewBag.table2=c;
+            ViewBag.table1 = dt;
+            ViewBag.table2 = c;
             return View();
         }
 
@@ -150,7 +154,7 @@ namespace Finalproject.Controllers
             }
         }
 
-    
+
 
 
         //if i have file uploading then method =post & enctype=
@@ -185,9 +189,9 @@ namespace Finalproject.Controllers
         public ActionResult savevideo(string txt_title, int ddl_batch, int ddl_category,
             string txt_desc, string txt_link, HttpPostedFileBase file_thumbnail)
         {
-            string query = $"insert into tbl_video values ('{txt_title}',{ddl_batch},{ddl_category},'{txt_desc}','{ txt_link}','{ file_thumbnail.FileName}','{ DateTime.Now}')";
+            string query = $"insert into tbl_video values ('{txt_title}',{ddl_batch},{ddl_category},'{txt_desc}','{txt_link}','{file_thumbnail.FileName}','{DateTime.Now}')";
 
-  SqlCommand cmd = new SqlCommand(query, con);
+            SqlCommand cmd = new SqlCommand(query, con);
 
             con.Open();
             int result = cmd.ExecuteNonQuery();
@@ -212,29 +216,29 @@ namespace Finalproject.Controllers
         }//save video in database
 
         [HttpPost]
-        public ActionResult saveassignment(int ddl_batch,string txt_subject, string txt_title, DateTime date_lastdate , HttpPostedFileBase file_assignment,string txt_teacher,string txt_desc)
+        public ActionResult saveassignment(int ddl_batch, string txt_subject, string txt_title, DateTime date_lastdate, HttpPostedFileBase file_assignment, string txt_teacher, string txt_desc)
         {
             string query = $"insert into tbl_assignment values({ddl_batch},'{txt_subject}','{txt_title}','{txt_desc}','{file_assignment.FileName}','{txt_teacher}','{date_lastdate.ToString("yyyy-MM-dd")}','{DateTime.Now.ToString("yyyy-MM-dd")}',1) ";
 
-                SqlCommand cmd = new SqlCommand(query, con);
+            SqlCommand cmd = new SqlCommand(query, con);
 
-                con.Open();
-                int result = cmd.ExecuteNonQuery();
-                con.Close();
+            con.Open();
+            int result = cmd.ExecuteNonQuery();
+            con.Close();
 
-                if (result > 0)
-                {
-                    file_assignment.SaveAs(Server.MapPath("/Content/assignmentfile/" + file_assignment.FileName));
-                    return Content("<script>alert('Congatulatiotions Your Assignment  Added');location.href='/admin/assignment'</script>");
+            if (result > 0)
+            {
+                file_assignment.SaveAs(Server.MapPath("/Content/assignmentfile/" + file_assignment.FileName));
+                return Content("<script>alert('Congatulatiotions Your Assignment  Added');location.href='/admin/assignment'</script>");
 
-                }
-                else
+            }
+            else
 
-                {
-                    return Content("<script>alert('Oops Your Assignment Is Not Added');location.href='/admin/assignment'</script>");
+            {
+                return Content("<script>alert('Oops Your Assignment Is Not Added');location.href='/admin/assignment'</script>");
 
 
-                }
+            }
 
 
         }
@@ -244,11 +248,11 @@ namespace Finalproject.Controllers
                 " tbl_assignment on taskno=tbl_assignment.sr\r\nleft join" +
                 " tbl_student on tbl_submittedtask.userid=tbl_student.emailid order by tbl_submittedtask\r\n.sr desc";
 
-            SqlDataAdapter sda=new SqlDataAdapter(query,con);
-            DataTable dt=new DataTable();
-            sda.Fill(dt);   
+            SqlDataAdapter sda = new SqlDataAdapter(query, con);
+            DataTable dt = new DataTable();
+            sda.Fill(dt);
 
-            ViewBag.assignment=dt
+            ViewBag.assignment = dt
                 ;
 
             return View();
@@ -281,17 +285,17 @@ namespace Finalproject.Controllers
             }
         }
 
-            public ActionResult ManageStudent()
+        public ActionResult ManageStudent()
         {
             string query = "select * from tbl_student left join tbl_batch on tbl_student.batch=tbl_batch.sr\r\norder by regdate";
-           
 
-            SqlDataAdapter sda=new SqlDataAdapter(query,con);
+
+            SqlDataAdapter sda = new SqlDataAdapter(query, con);
             DataTable dt = new DataTable();
             sda.Fill(dt);
 
-            ViewBag.data=dt;
-                 return View();
+            ViewBag.data = dt;
+            return View();
         }
         public ActionResult updatestatus(string email, int? status)
         {

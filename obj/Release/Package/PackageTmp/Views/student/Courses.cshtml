@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewBag.Title = "Courses";
+    Layout = "~/Views/Shared/studentLayout.cshtml";
+}
+
+<div class="container">
+    <div class="fs-3 my-2 text-center">
+        My <b class="txt-color2">courses</b>
+    </div>
+    <div class="row">
+
+
+        @if (ViewBag.cat.Rows.Count > 0)
+        {
+            foreach (var row in ViewBag.cat.Rows)
+            {
+                <div class="col-sm-3">
+                    <a href="/student/VideoLecture?catid=@row[0]">
+                    <div class="card mx-auto border-0 shadow-lg p-2 position-relative rounded-3" style="width: 18rem;">
+                        <img src="~/Content/categorypic/@row[2]" class="card-img-top img-fluid " alt="...">
+
+                        <div class="position-absolute top-0 start-0 bg-mycolor2 top-3 badge start-5">@row[3]</div>
+                        <div class="card-body">
+                            <h5 class="card-title text-center">@row[1]</h5>
+
+
+                        </div>
+                    </div>
+                        </a>
+                </div>
+            }
+        }
+
+
+
+        @*
+
+        <div class="col-sm-4">
+            <div class="card mx-auto border-0 shadow-lg p-2 position-relative rounded-3" style="width: 18rem;">
+                <img src="~/Content/images/nature2.jpeg" class="card-img-top img-fluid " alt="...">
+
+                <div class="position-absolute top-0 start-0 bg-mycolor2 top-3 badge start-5">LMS</div>
+                <div class="card-body">
+                    <h5 class="card-title text-center">Python</h5>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4 ">
+            <div class="card mx-auto border-0 shadow-lg p-2 position-relative rounded-3" style="width: 18rem;">
+                <img src="~/Content/images/nature.jpeg" class="card-img-top img-fluid " alt="...">
+
+                <div class="position-absolute top-0 start-0 bg-mycolor2 top-3 badge start-5">LMS</div>
+                <div class="card-body">
+                    <h5 class="card-title text-center">Python</h5>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4 mt-3">
+            <div class="card mx-auto border-0 shadow-lg p-2 position-relative rounded-3" style="width: 18rem;">
+                <img src="~/Content/images/nature2.jpeg" class="card-img-top img-fluid " alt="...">
+
+                <div class="position-absolute top-0 start-0 bg-mycolor2 top-3 badge start-5">LMS</div>
+                <div class="card-body">
+                    <h5 class="card-title text-center">Python</h5>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4 mt-3">
+            <div class="card mx-auto border-0 shadow-lg p-2 position-relative rounded-3" style="width: 18rem;">
+                <img src="~/Content/images/nature2.jpeg" class="card-img-top img-fluid " alt="...">
+
+                <div class="position-absolute top-0 start-0 bg-mycolor2 top-3 badge start-5">LMS</div>
+                <div class="card-body">
+                    <h5 class="card-title text-center">Python</h5>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4 mt-3">
+            <div class="card mx-auto border-0 shadow-lg p-2 position-relative rounded-3" style="width: 18rem;">
+                <img src="~/Content/images/nature2.jpeg" class="card-img-top img-fluid " alt="...">
+
+                <div class="position-absolute top-0 start-0 bg-mycolor2 top-3 badge start-5">LMS</div>
+                <div class="card-body">
+                    <h5 class="card-title text-center">Python</h5>
+
+                    
+                </div>
+            </div>
+        </div>*@
+    </div>
+</div>

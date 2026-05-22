@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/css/bootstrap.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/2.1.7/css/dataTables.dataTables.min.css" rel="stylesheet" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.7/js/dataTables.min.js"></script>
+
+
+
+    <link href="~/Content/css/all.css" rel="stylesheet" />
+    <style>
+        :root {
+            --color1: #1cb69a;
+            --color2: #ee4a62;
+            --color3: #1f2432;
+        }
+
+        .bg-mycolor1 {
+            background: var(--color1);
+        }
+
+        .bg-mycolor2 {
+            background: var(--color2);
+        }
+
+        .bg-mycolor3 {
+            background: var(--color3);
+        }
+
+        .txt-color1 {
+            color: var(--color1) !important;
+        }
+
+        .txt-color2 {
+            color: var(--color2) !important;
+        }
+
+        .txt-color3 {
+            color: var(--color3) !important;
+        }
+
+        .ic {
+            border: 1px solid white;
+            height: 20px;
+            width: 20px;
+            line-height: 20px;
+        }
+
+            .ic:hover {
+                border: 1px solid var(--color1);
+                color: var(--color1);
+                transition: all .6s;
+                transform: rotate(360deg);
+            }
+
+        .t1 {
+            font-size: 14px;
+        }
+
+            .t1 a {
+                text-decoration: none;
+                color: white;
+            }
+
+        #menu {
+            background: transparent !important;
+        }
+
+        .slider {
+            min-height: 400px;
+            background: url('../Content/images/flower.jpeg');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .login {
+            backdrop-filter: blur(5px);
+            background: rgba(255,255,255,.2);
+            margin-top: 10%;
+            padding: 3%;
+            color: white;
+        }
+
+        .form-control {
+            border-radius: 0px !important;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            height: 50px;
+            width: 120px;
+            border: none;
+            color: white;
+        }
+
+        .sicon {
+            height: 90px;
+            width: 90px;
+            background: var(--color2);
+            text-align: center;
+            line-height: 100px;
+            font-size: 40px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row t1 bg-mycolor3 text-light text-center py-1" id="home">
+            <div class="col-sm-4">
+                <a href="#">FAQs</a> |
+                <a href="#">Contact & Support</a> |
+                <a href="#" class="txt-color2">Sign Up</a> |
+                <a href="#" class="txt-color2">Sign In</a> |
+            </div>
+            <div class="col-sm-4">
+                Welcome to My Learning Management Software
+            </div>
+            <div class="col-sm-4">
+                <i class="fa-brands fa-facebook ic"></i>
+                <i class="fa-brands fa-twitter ic"></i>
+                <i class="fa-brands fa-youtube ic"></i>
+                <i class="fa-brands fa-instagram ic"></i>
+                <i class="fa-brands fa-linkedin ic"></i>
+
+            </div>
+        </div>
+        <div class="row t2 py-4 shadow bg-body-secondary rounded">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <div class="row">
+                    <div class="col-sm-3 fs-4 pt-1 mt-3">
+                        Indeed <b class="txt-color1">
+                            Learning
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </b>
+                    </div>
+                    <div class="col-sm-5">
+
+                        <!-- Start Menu -->
+                        <nav class="navbar navbar-expand-lg bg-body-tertiary p-0" id="menu">
+                            <div class="container-fluid">
+
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNav">
+                                    <ul class="navbar-nav  mt-4">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" aria-current="page" href="#home"><i class="fa-solid fa-house"></i> Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#about">About Us</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#contact">Contact us</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#register">Register</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#faqs">FAQ's</a>
+                                        </li>
+
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </nav>
+                        <!-- End Menu -->
+
+                    </div>
+                    <div class="col-sm-2">
+                        <i class="fa-regular fa-envelope txt-color2  mt-4"></i>
+                        <b>Mail Us</b><br />
+                        ay6945565@gmail.com
+                    </div>
+                    <div class="col-sm-2">
+                        <i class="fa-solid fa-phone txt-color2  mt-4"></i>
+                        <b>Call Us</b><br />
+                        +91 9935352868
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-1 pt-2 text-center">
+                <img src="~/Content/categorypic/abc.jpg" height="50px" width="50px" style="margin:0px;padding:0px;border-radius:50px;boder:2px solid black" />
+                <p>Shivram Yadav</p>
+            </div>
+        </div>
+        <!--strat menu-->
+        <div class="row  t3 py-4 shadow p-3 mb-5 bg-body-tertiary rounded">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+                <nav class="navbar navbar-expand-lg bg-body-tertiary p-0" id="menu">
+                    <div class="container-fluid">
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse text-dark" id="navbarNav">
+                            <ul class="navbar-nav text-dark">
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="/admin/dashboard"><i class="fa-solid fa-house"></i> Dashboard</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link " href="/admin/AddBatch">Manage Batch</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/admin/AddVideoCategory">Manage Video Category</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/admin/videoSubmissionForm">Manage Video</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/admin/assignment">Manage Assignment</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/admin/contact">Manage Enquiry</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/admin/ManageStudent">Manage Student</a>
+                                </li>
+                                    @if (Session["admin"]==null)
+            {
+                <script>
+                    alert('Please login');
+                    location.href = '/home/adminlogin';
+                </script>
+            }
+                               
+                                <li class="nav-item">
+                                    <a  href="/admin/logout"class="btn my-1" >Logout</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+    </div>
+    <!--end menu-->
+
+
+    <div class="row childpage" style="min-height:370px">
+        <div class="col-sm-12">
+            @RenderBody()
+        </div>
+    </div>
+
+
+    <div class="row bfooter bg-mycolor3 text-center text-light py-2">
+        &copy;techpile technology
+    </div>
+
+
+</body>
+
+</html>
+<script>
+let table = new DataTable('#myTable');
+</script>
